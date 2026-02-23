@@ -1,0 +1,242 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+
+#container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sol Sütun: Harita */
+#map-container {
+    flex: 2;
+    position: relative;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+#mapid {
+    height: 100%;
+    width: 100%;
+}
+
+/* Sağ Sütun: Kronoloji Listesi (Senin istediğin kaydırma yapısı) */
+#timeline-list-container {
+    flex: 1;
+    overflow-y: auto; /* Kaydırma burada gerçekleşiyor */
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-width: 380px;
+}
+
+/* Başlık Alanı */
+.header-section {
+    padding: 25px;
+    background: #fff;
+    border-bottom: 2px solid #f1f1f1;
+}
+
+h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #1a237e;
+    font-weight: 700;
+}
+
+.school-name {
+    display: block;
+    font-size: 13px;
+    color: #636e72;
+    margin-top: 5px;
+}
+
+/* Arama Kutusu */
+#timeline-search {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 15px;
+    border: 1.5px solid #eee;
+    border-radius: 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+#timeline-search:focus {
+    border-color: #1a237e;
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+}
+
+/* Liste İçeriği */
+#timeline-events {
+    padding: 20px;
+}
+
+.timeline-item {
+    background: #fff;
+    border: 1px solid #edf2f7;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.timeline-item:hover {
+    transform: translateY(-2px);
+    border-color: #1a237e;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.timeline-date {
+    display: inline-block;
+    background: #e8eaf6;
+    color: #1a237e;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.timeline-title {
+    margin: 0 0 8px 0;
+    font-size: 17px;
+    color: #2d3436;
+}
+
+.timeline-description {
+    margin: 0;
+    font-size: 13px;
+    color: #636e72;
+    line-height: 1.5;
+}
+
+/* Quiz Butonu */
+#quiz-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #1a237e;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#quiz-button:hover {
+    transform: scale(1.05);
+    background-color: #000051;
+}
+
+/* Modal / Quiz Tasarımı */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+}*/
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.close {
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+/* Mobil Görünüm */
+/* Dosyanın en başına bu değişkeni ekledim ki var(--primary) hata vermesin */
+:root {
+    --primary: #1a237e;
+}
+
+/* Mevcut kodların (body, container vs.) aynen devam ettiğini varsayıyorum... */
+
+/* Mobil Görünüm */
+@media (max-width: 768px) {
+    #container { flex-direction: column; }
+    #map-container { height: 40vh; flex: none; }
+    #timeline-list-container { min-width: 100%; }
+}
+
+/* Quiz Soru Başlığı - ID'yi HTML ile uyumlu hale getirdim */
+#quiz-content h2 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary);
+    padding-left: 15px;
+}
+
+/* Şıkların Konteynırı */
+#options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Şık Butonları */
+.quiz-option {
+    background-color: #ffffff;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.quiz-option:hover {
+    border-color: #1a237e;
+    background-color: #f0f4ff;
+    color: #1a237e;
+    transform: translateX(5px);
+}
+
+#progress {
+    font-size: 12px;
+    color: #718096;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
